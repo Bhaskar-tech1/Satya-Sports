@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Equipment — Cricket, Football, Badminton & More | Sree Satya Sports</title>
+  <meta name="description" content="Shop premium sports equipment — cricket bats, footballs, badminton rackets, basketball, gym equipment & more. Original products at best prices.">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT: '#E11D2E', light: '#FF4D5E', dark: '#B91626' }, accent: { DEFAULT: '#FACC15', light: '#FDE047', dark: '#EAB308' }, surface: '#F8FAFC', dark: { DEFAULT: '#1F2937', light: '#374151' }, success: '#22C55E' }, fontFamily: { heading: ['Poppins','sans-serif'], body: ['Inter','sans-serif'], number: ['Manrope','sans-serif'] } } } }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="font-body bg-surface text-dark">
+  <div id="navbar-placeholder"></div>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container-custom relative z-10">
+
+      <h1>Sports Equipment</h1>
+      <p>Explore our complete range of premium sports equipment</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section !pt-8">
+    <div class="container-custom">
+      <!-- Top Bar: Search + Sort + Filter Toggle (Mobile) -->
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+          <input type="text" id="product-search" class="search-input" placeholder="Search equipment..." 
+                 oninput="debouncedSearch(this.value)" autocomplete="off">
+        </div>
+        <!-- Sort -->
+        <select id="sort-select" onchange="handleSort(this.value)" class="form-input !w-auto min-w-[200px] cursor-pointer">
+          <option value="default">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+          <option value="name-az">Name: A to Z</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+        <!-- Mobile Filter Toggle -->
+        <button onclick="toggleFilters()" class="btn btn-outline btn-sm lg:hidden">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> 
+          Filters <span id="filter-count-badge" class="badge ml-1" style="display:none;">0</span>
+        </button>
+      </div>
+
+      <!-- Active Filters -->
+      <div id="active-filters" class="flex flex-wrap gap-2 mb-4"></div>
+
+      <!-- Results Count -->
+      <p id="results-count" class="text-sm text-gray-500 mb-6"></p>
+
+      <!-- Layout: Sidebar + Products -->
+      <div class="products-layout">
+        <!-- Filter Overlay (Mobile) -->
+        <div class="filter-overlay lg:hidden" id="filter-overlay" onclick="toggleFilters()"></div>
+
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar bg-white rounded-2xl p-6 border border-gray-100 lg:sticky lg:top-24 h-fit max-h-[calc(100vh-8rem)] overflow-y-auto" id="filters-sidebar">
+          <div class="flex items-center justify-between mb-6 lg:hidden">
+            <h3 class="font-heading font-bold text-lg">Filters</h3>
+            <button onclick="toggleFilters()" class="text-gray-400 hover:text-dark">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Categories -->
+          <div class="mb-6">
+            <h4 class="font-heading font-semibold text-sm text-dark mb-3 uppercase tracking-wider">Category</h4>
+            <div class="space-y-2" id="category-filters">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Brands -->
+          <div class="mb-6">
+            <h4 class="font-heading font-semibold text-sm text-dark mb-3 uppercase tracking-wider">Brand</h4>
+            <div class="space-y-2 max-h-48 overflow-y-auto" id="brand-filters">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Price Range -->
+          <div class="mb-6">
+            <h4 class="font-heading font-semibold text-sm text-dark mb-3 uppercase tracking-wider">Price Range</h4>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-sm text-gray-500 font-number">₹<span id="price-min-label">0</span></span>
+              <span class="text-gray-300">—</span>
+              <span class="text-sm text-gray-500 font-number">₹<span id="price-max-label">20,000</span></span>
+            </div>
+            <input type="range" id="price-range" min="0" max="20000" step="500" value="20000" 
+                   oninput="handlePriceRange(this.value)" class="w-full accent-primary">
+          </div>
+
+          <!-- Stock Filter -->
+          <div class="mb-6">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" id="stock-filter" onchange="handleStockFilter()" class="w-4 h-4 accent-primary rounded">
+              <span class="text-sm text-gray-700">In Stock Only</span>
+            </label>
+          </div>
+
+          <!-- Clear All -->
+          <button onclick="clearAllFilters()" class="btn btn-outline btn-sm w-full">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Clear All Filters
+          </button>
+        </aside>
+
+        <!-- Product Grid -->
+        <div>
+          <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="products-grid">
+            <!-- Products injected by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="text-center py-20 hidden">
+            <i data-lucide="search-x" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+            <h3 class="font-heading font-bold text-xl text-dark mb-2">No Products Found</h3>
+            <p class="text-gray-500 mb-6">Try adjusting your filters or search term</p>
+            <button onclick="clearAllFilters()" class="btn btn-primary btn-sm">Clear Filters</button>
+          </div>
+
+          <!-- Load More -->
+          <div id="load-more-wrap" class="text-center mt-10 hidden">
+            <button onclick="loadMore()" class="btn btn-outline" id="load-more-btn">
+              <i data-lucide="plus" class="w-4 h-4"></i> Load More Products
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Data & Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/data/products.js"></script>
+  <script src="../js/data/categories.js"></script>
+  <script src="../js/data/brands.js"></script>
+  <script src="../js/data/testimonials.js"></script>
+  <script src="../js/data/gallery.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/filters.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    const PRODUCTS_PER_PAGE = 12;
+    let currentPage = 1;
+    let filteredProducts = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await fetchProducts();
+      Filters.state.type = 'equipment';
+      Filters.initFromURL();
+      initFiltersUI();
+      renderProducts();
+
+      // Restore search input
+      const searchInput = document.getElementById('product-search');
+      if (searchInput && Filters.state.search) {
+        searchInput.value = Filters.state.search;
+      }
+
+      // Restore sort
+      const sortSelect = document.getElementById('sort-select');
+      if (sortSelect && Filters.state.sortBy !== 'default') {
+        sortSelect.value = Filters.state.sortBy;
+      }
+    });
+
+    function initFiltersUI() {
+      // Categories
+      const catContainer = document.getElementById('category-filters');
+      if (catContainer) {
+        catContainer.innerHTML = EQUIPMENT_CATEGORIES.map(cat => {
+          const count = getCategoryCount(cat.name, 'equipment');
+          const checked = Filters.state.categories.includes(cat.name) ? 'checked' : '';
+          return `
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="checkbox" value="${cat.name}" ${checked} onchange="handleCategoryFilter('${cat.name}')" class="w-4 h-4 accent-primary rounded">
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">${cat.name}</span>
+              <span class="text-xs text-gray-400 ml-auto font-number">${count}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      // Brands
+      const brandContainer = document.getElementById('brand-filters');
+      if (brandContainer) {
+        const brands = getUniqueBrands('equipment');
+        brandContainer.innerHTML = brands.map(brand => {
+          const checked = Filters.state.brands.includes(brand) ? 'checked' : '';
+          return `
+            <label class="flex items-center gap-3 cursor-pointer group">
+              <input type="checkbox" value="${brand}" ${checked} onchange="handleBrandFilter('${brand}')" class="w-4 h-4 accent-primary rounded">
+              <span class="text-sm text-gray-700 group-hover:text-primary transition-colors">${brand}</span>
+            </label>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderProducts() {
+      currentPage = 1;
+      filteredProducts = Filters.apply(PRODUCTS);
+      displayProducts();
+      updateActiveFilters();
+      updateFilterBadge();
+    }
+
+    function displayProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const loadMoreWrap = document.getElementById('load-more-wrap');
+      const resultsCount = document.getElementById('results-count');
+      if (!grid) return;
+
+      const visible = filteredProducts.slice(0, currentPage * PRODUCTS_PER_PAGE);
+
+      if (visible.length === 0) {
+        grid.innerHTML = '';
+        emptyState?.classList.remove('hidden');
+        loadMoreWrap?.classList.add('hidden');
+        resultsCount.textContent = 'No products found';
+        return;
+      }
+
+      emptyState?.classList.add('hidden');
+      grid.innerHTML = visible.map((p, i) => createProductCard(p, i)).join('');
+      
+      resultsCount.textContent = `Showing ${visible.length} of ${filteredProducts.length} products`;
+
+      if (visible.length < filteredProducts.length) {
+        loadMoreWrap?.classList.remove('hidden');
+      } else {
+        loadMoreWrap?.classList.add('hidden');
+      }
+
+      if (window.lucide) lucide.createIcons();
+      if (window.AOS) AOS.refresh();
+    }
+
+    function loadMore() {
+      currentPage++;
+      displayProducts();
+    }
+
+    function updateActiveFilters() {
+      const container = document.getElementById('active-filters');
+      if (container) {
+        container.innerHTML = Filters.getFilterChipsHTML();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function updateFilterBadge() {
+      const badge = document.getElementById('filter-count-badge');
+      const count = Filters.getActiveCount();
+      if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+      }
+    }
+
+    // Event Handlers
+    const debouncedSearch = Search.debounce((value) => {
+      Filters.setSearch(value);
+      renderProducts();
+    }, 300);
+
+    function handleSort(value) {
+      Filters.setSort(value);
+      renderProducts();
+    }
+
+    function handleCategoryFilter(category) {
+      Filters.toggleCategory(category);
+      renderProducts();
+    }
+
+    function handleBrandFilter(brand) {
+      Filters.toggleBrand(brand);
+      renderProducts();
+    }
+
+    function handlePriceRange(value) {
+      const max = parseInt(value);
+      document.getElementById('price-max-label').textContent = max.toLocaleString('en-IN');
+      Filters.setPriceRange(0, max);
+      renderProducts();
+    }
+
+    function handleStockFilter() {
+      Filters.toggleStockOnly();
+      renderProducts();
+    }
+
+    function clearAllFilters() {
+      Filters.clearAll();
+      document.getElementById('product-search').value = '';
+      document.getElementById('sort-select').value = 'default';
+      document.getElementById('price-range').value = 20000;
+      document.getElementById('price-max-label').textContent = '20,000';
+      document.getElementById('stock-filter').checked = false;
+      document.querySelectorAll('#category-filters input, #brand-filters input').forEach(cb => cb.checked = false);
+      renderProducts();
+    }
+
+    function toggleFilters() {
+      document.getElementById('filters-sidebar')?.classList.toggle('active');
+      document.getElementById('filter-overlay')?.classList.toggle('active');
+      document.body.style.overflow = document.getElementById('filters-sidebar')?.classList.contains('active') ? 'hidden' : '';
+    }
+  </script>
+</body>
+</html>

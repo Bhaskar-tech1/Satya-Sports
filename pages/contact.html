@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Sree Satya Sports, Rajam</title>
+  <meta name="description" content="Contact Sree Satya Sports — Shop No. 7, 9 & 10, Tirumala Complex, Rajam 532127. Call us or WhatsApp for sports equipment and sportswear.">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT: '#E11D2E', light: '#FF4D5E', dark: '#B91626' }, accent: { DEFAULT: '#FACC15', light: '#FDE047', dark: '#EAB308' }, surface: '#F8FAFC', dark: { DEFAULT: '#1F2937', light: '#374151' }, success: '#22C55E' }, fontFamily: { heading: ['Poppins','sans-serif'], body: ['Inter','sans-serif'], number: ['Manrope','sans-serif'] } } } }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="font-body bg-surface text-dark">
+  <div id="navbar-placeholder"></div>
+
+  <!-- Banner -->
+  <section class="page-banner" style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #064E3B 100%);">
+    <div class="container-custom relative z-10">
+
+      <h1>Get In Touch</h1>
+      <p>We'd love to hear from you. Visit us or reach out anytime!</p>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="section !pb-0">
+    <div class="container-custom">
+      <div class="grid md:grid-cols-3 gap-6 -mt-16 relative z-20">
+        <div class="card-premium p-6 text-center" data-aos="fade-up">
+          <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="phone" class="w-7 h-7 text-primary"></i>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2">Call Us</h3>
+          <a href="tel:9440443330" class="text-gray-600 hover:text-primary transition-colors font-number font-semibold text-lg">9440443330</a>
+          <p class="text-xs text-gray-400 mt-1">Mon-Sun: 8:30 AM – 8:30 PM</p>
+        </div>
+
+        <div class="card-premium p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="map-pin" class="w-7 h-7 text-green-500"></i>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2">Visit Us</h3>
+          <p class="text-gray-600 text-sm">Shop No. 7, 9 & 10, Tirumala Complex<br>Sai Krishna Nagar, Rajam - 532127</p>
+        </div>
+
+        <div class="card-premium p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="clock" class="w-7 h-7 text-blue-500"></i>
+          </div>
+          <h3 class="font-heading font-bold text-dark mb-2">Business Hours</h3>
+          <p class="text-gray-600 text-sm font-medium">Monday — Sunday</p>
+          <p class="text-primary font-semibold">8:30 AM – 8:30 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form + Actions -->
+  <section class="section">
+    <div class="container-custom">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Contact Form -->
+        <div data-aos="fade-right">
+          <span class="section-badge"><i data-lucide="mail" class="w-4 h-4"></i> Send Message</span>
+          <h2 class="section-title mb-2">Have a Question?</h2>
+          <p class="text-gray-500 mb-8">Fill out the form and we'll get back to you as soon as possible.</p>
+
+          <form id="contact-form" onsubmit="handleContactForm(event)">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">Phone *</label>
+                <input type="tel" id="contact-phone" class="form-input" placeholder="Your phone number" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Message *</label>
+              <textarea id="contact-message" class="form-input" rows="5" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-full">
+              <i data-lucide="send" class="w-5 h-5"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Actions -->
+        <div data-aos="fade-left">
+          <span class="section-badge"><i data-lucide="zap" class="w-4 h-4"></i> Quick Connect</span>
+          <h2 class="section-title mb-2">Reach Us Instantly</h2>
+          <p class="text-gray-500 mb-8">Choose your preferred way to connect with us.</p>
+
+          <div class="space-y-4 mb-8">
+            <a href="https://wa.me/919440443330" target="_blank" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 hover:border-green-200 hover:shadow-md transition-all group">
+              <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-green-100 transition-all">
+                <i data-lucide="message-circle" class="w-6 h-6 text-green-500"></i>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-dark">WhatsApp Chat</p>
+                <p class="text-sm text-gray-500">Chat with us for quick response</p>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400 ml-auto group-hover:text-green-500 group-hover:translate-x-1 transition-all"></i>
+            </a>
+
+            <a href="tel:9440443330" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 hover:border-blue-200 hover:shadow-md transition-all group">
+              <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i data-lucide="phone" class="w-6 h-6 text-blue-500"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-dark">9440443330</p>
+                <p class="text-sm text-gray-500">Talk to us directly</p>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400 ml-auto group-hover:text-blue-500 group-hover:translate-x-1 transition-all"></i>
+            </a>
+
+            <a href="https://maps.app.goo.gl/j4o3Z3Dag6qcV1wV9" target="_blank" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 hover:border-purple-200 hover:shadow-md transition-all group">
+              <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-purple-100 transition-all">
+                <i data-lucide="navigation" class="w-6 h-6 text-purple-500"></i>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-dark">Get Directions</p>
+                <p class="text-sm text-gray-500">Open in Google Maps</p>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400 ml-auto group-hover:text-purple-500 group-hover:translate-x-1 transition-all"></i>
+            </a>
+
+            <a href="https://www.instagram.com/satya_sports_18" target="_blank" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100 hover:border-pink-200 hover:shadow-md transition-all group">
+              <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-pink-100 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-pink-500"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-dark">Follow on Instagram</p>
+                <p class="text-sm text-gray-500">@satya_sports_18</p>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400 ml-auto group-hover:text-pink-500 group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Map -->
+  <section class="section !pt-0">
+    <div class="container-custom">
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100" data-aos="fade-up">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.31981436351!2d83.6555939749738!3d18.450610282629437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3c7732d8778823%3A0x98030c23766f4684!2sSATYA%20SPORTS%20STORE!5e1!3m2!1sen!2sus!4v1781790259039!5m2!1sen!2sus"
+                width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                title="Satya Sports Store Location"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data/products.js"></script>
+  <script src="../js/data/categories.js"></script>
+  <script src="../js/data/brands.js"></script>
+  <script src="../js/data/testimonials.js"></script>
+  <script src="../js/data/gallery.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    function handleContactForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const phone = document.getElementById('contact-phone').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if (!name || !phone || !message) {
+        showToast('Please fill all required fields', 'error');
+        return;
+      }
+
+      // Send via WhatsApp as fallback (no backend)
+      const waMsg = encodeURIComponent(`Hi! My name is ${name}.\nPhone: ${phone}\n${email ? 'Email: ' + email + '\n' : ''}\nMessage: ${message}`);
+      window.open(`https://wa.me/919440433330?text=${waMsg}`, '_blank');
+      
+      showToast('Message sent! Opening WhatsApp...', 'success');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

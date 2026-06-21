@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Sree Satya Sports</title>
+  <meta name="description" content="View product details, specifications, and pricing at Sree Satya Sports, Rajam.">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT: '#E11D2E', light: '#FF4D5E', dark: '#B91626' }, accent: { DEFAULT: '#FACC15', light: '#FDE047', dark: '#EAB308' }, surface: '#F8FAFC', dark: { DEFAULT: '#1F2937', light: '#374151' }, success: '#22C55E' }, fontFamily: { heading: ['Poppins','sans-serif'], body: ['Inter','sans-serif'], number: ['Manrope','sans-serif'] } } } }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="font-body bg-surface text-dark overflow-x-hidden">
+  <div id="navbar-placeholder"></div>
+
+  <section class="pt-24 pb-12">
+    <div class="container-custom">
+
+
+      <!-- Product Detail Grid -->
+      <div class="product-detail-grid" id="product-detail">
+        <!-- Left: Gallery -->
+        <div class="product-gallery" data-aos="fade-right">
+          <div class="rounded-2xl overflow-hidden bg-white border border-gray-100 mb-4 relative img-hover-zoom cursor-pointer" onclick="openLightbox(document.getElementById('main-image').src)">
+            <img id="main-image" src="" alt="" class="w-full aspect-square object-cover">
+          </div>
+          <div class="product-thumbnails flex gap-3 overflow-x-auto pb-2" id="thumbnails"></div>
+        </div>
+
+        <!-- Right: Info -->
+        <div data-aos="fade-left">
+          <!-- Brand Badge -->
+          <span class="inline-flex items-center gap-2 px-3 py-1 bg-primary/8 text-primary text-xs font-bold rounded-full uppercase tracking-wider mb-3" id="product-brand"></span>
+
+          <h1 class="font-heading text-2xl md:text-3xl font-black text-dark mb-4 leading-tight" id="product-name"></h1>
+
+          <!-- Price -->
+          <div class="flex items-center gap-4 mb-6">
+            <span class="font-number text-3xl font-black text-dark" id="product-price"></span>
+            <span class="font-number text-lg text-gray-400 line-through" id="product-original-price"></span>
+            <span class="badge !bg-green-100 !text-green-700 text-sm" id="product-discount-badge"></span>
+          </div>
+
+          <!-- Stock Status -->
+          <div class="flex items-center gap-2 mb-6" id="stock-info">
+            <span class="w-2.5 h-2.5 rounded-full" id="stock-dot"></span>
+            <span class="text-sm font-medium" id="stock-text"></span>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-6">
+            <h3 class="font-heading font-semibold text-sm uppercase tracking-wider text-dark mb-2">Description</h3>
+            <p class="text-gray-600 text-sm leading-relaxed" id="product-description"></p>
+          </div>
+
+          <!-- Specifications -->
+          <div class="mb-6" id="specs-section">
+            <h3 class="font-heading font-semibold text-sm uppercase tracking-wider text-dark mb-3">Specifications</h3>
+            <div class="bg-white rounded-xl border border-gray-100 overflow-hidden" id="specs-table"></div>
+          </div>
+
+          <!-- Quantity + Add to Cart -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6" id="cart-actions">
+            <div class="qty-selector">
+              <button onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qty-value">1</span>
+              <button onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+            </div>
+            <button onclick="addProductToCart()" class="btn btn-primary btn-lg flex-1 w-full sm:w-auto" id="add-to-cart-btn">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i> Add to Cart
+            </button>
+          </div>
+
+          <!-- WhatsApp Enquiry & Share -->
+          <div class="flex gap-4 mb-4">
+            <a id="whatsapp-enquiry" href="#" target="_blank" class="btn btn-whatsapp flex-1">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Enquire on WhatsApp
+            </a>
+            <button onclick="shareProduct()" class="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-primary transition-all" aria-label="Share">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Trust Signals -->
+          <div class="grid grid-cols-3 gap-3 mt-6">
+            <div class="text-center p-3 bg-white rounded-xl border border-gray-100">
+              <i data-lucide="shield-check" class="w-5 h-5 text-green-500 mx-auto mb-1"></i>
+              <p class="text-xs text-gray-600 font-medium">100% Original</p>
+            </div>
+            <div class="text-center p-3 bg-white rounded-xl border border-gray-100">
+              <i data-lucide="award" class="w-5 h-5 text-blue-500 mx-auto mb-1"></i>
+              <p class="text-xs text-gray-600 font-medium">Authorized Dealer</p>
+            </div>
+            <div class="text-center p-3 bg-white rounded-xl border border-gray-100">
+              <i data-lucide="headphones" class="w-5 h-5 text-purple-500 mx-auto mb-1"></i>
+              <p class="text-xs text-gray-600 font-medium">Expert Advice</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="section bg-white" id="related-section">
+    <div class="container-custom">
+      <h2 class="section-title mb-8" data-aos="fade-up">Related Products</h2>
+      <div class="swiper related-swiper pb-12" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper" id="related-products"></div>
+        <div class="swiper-pagination mt-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed -->
+  <section class="section" id="recently-viewed-section" style="display:none;">
+    <div class="container-custom">
+      <h2 class="section-title mb-8" data-aos="fade-up">Recently Viewed</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6" id="recently-viewed-grid"></div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Data & Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/data/products.js"></script>
+  <script src="../js/data/categories.js"></script>
+  <script src="../js/data/brands.js"></script>
+  <script src="../js/data/testimonials.js"></script>
+  <script src="../js/data/gallery.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    let currentProduct = null;
+    let quantity = 1;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await fetchProducts();
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('id');
+      if (productId) {
+        currentProduct = PRODUCTS.find(p => p.id === productId);
+        if (currentProduct) {
+          RecentlyViewed.add(productId);
+          renderProductDetail();
+          renderRelatedProducts();
+          renderRecentlyViewed();
+          document.title = `${currentProduct.name} | Sree Satya Sports`;
+          
+          // Refresh AOS after dynamic content is injected
+          setTimeout(() => { if (window.AOS) AOS.refresh(); }, 100);
+        } else {
+          document.getElementById('product-detail').innerHTML = '<div class="text-center py-20 col-span-2"><h2 class="font-heading text-2xl font-bold text-dark mb-2">Product Not Found</h2><p class="text-gray-500 mb-6">The product you are looking for does not exist.</p><a href="./products.html" class="btn btn-primary">Browse Products</a></div>';
+        }
+      }
+    });
+
+    function renderProductDetail() {
+      const p = currentProduct;
+      const discounted = getDiscountedPrice(p);
+      const status = getStockStatus(p);
+      const isOutOfStock = p.stock === 0;
+
+      // Breadcrumb removed
+
+      // Images
+      document.getElementById('main-image').src = p.images[0].includes('shopify.com') ? p.images[0] + '&width=800' : p.images[0];
+      document.getElementById('main-image').alt = p.name;
+      document.getElementById('thumbnails').innerHTML = p.images.map((img, i) => `
+        <button onclick="document.getElementById('main-image').src='${img.includes('shopify.com') ? img + '&width=800' : img}'" class="w-16 h-16 rounded-lg overflow-hidden border-2 ${i === 0 ? 'border-primary' : 'border-gray-200'} hover:border-primary transition-all shrink-0 bg-white">
+          <img src="${img.includes('shopify.com') ? img + '&width=400' : img}" alt="${p.name} ${i+1}" class="w-full h-full object-cover">
+        </button>
+      `).join('');
+
+      // Info
+      document.getElementById('product-brand').textContent = p.brand;
+      document.getElementById('product-name').textContent = p.name;
+      document.getElementById('product-price').textContent = formatPrice(discounted);
+      document.getElementById('product-original-price').textContent = p.mrp > p.price ? formatPrice(p.mrp) : '';
+      const hasDiscount = p.mrp > p.price;
+      document.getElementById('product-original-price').style.display = hasDiscount ? '' : 'none';
+      const discBadge = document.getElementById('product-discount-badge');
+      if (hasDiscount) { 
+        const pct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        discBadge.textContent = `${pct}% OFF`; 
+        discBadge.style.display = ''; 
+      } else { 
+        discBadge.style.display = 'none'; 
+      }
+
+      // Stock
+      const dot = document.getElementById('stock-dot');
+      const text = document.getElementById('stock-text');
+      if (status === 'in-stock') { dot.className = 'w-2.5 h-2.5 rounded-full bg-green-500'; text.textContent = `In Stock (${p.stock} available)`; text.className = 'text-sm font-medium text-green-600'; }
+      else if (status === 'low-stock') { dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500'; text.textContent = `Only ${p.stock} left!`; text.className = 'text-sm font-medium text-amber-600'; }
+      else { dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500'; text.textContent = 'Out of Stock'; text.className = 'text-sm font-medium text-red-600'; }
+
+      // Description
+      document.getElementById('product-description').textContent = p.description;
+
+      // Specs
+      if (p.specifications) {
+        document.getElementById('specs-table').innerHTML = Object.entries(p.specifications).map(([key, val], i) => `
+          <div class="flex items-center px-4 py-3 text-sm ${i % 2 === 0 ? 'bg-gray-50' : 'bg-white'}">
+            <span class="font-medium text-dark w-1/2">${key}</span>
+            <span class="text-gray-600 w-1/2">${val}</span>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('specs-section').style.display = 'none';
+      }
+
+      // Cart button
+      if (isOutOfStock) {
+        document.getElementById('add-to-cart-btn').disabled = true;
+        document.getElementById('add-to-cart-btn').className = 'btn btn-outline btn-lg flex-1 w-full sm:w-auto opacity-50 cursor-not-allowed';
+        document.getElementById('add-to-cart-btn').innerHTML = '<i data-lucide="x-circle" class="w-5 h-5"></i> Out of Stock';
+      }
+
+      // WhatsApp
+      const msg = encodeURIComponent(`Hi! I'm interested in:\n\n*${p.name}*\nBrand: ${p.brand}\nPrice: ${formatPrice(discounted)}\n\nPlease share more details.`);
+      document.getElementById('whatsapp-enquiry').href = `https://wa.me/${STORE_SETTINGS.whatsapp}?text=${msg}`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function changeQty(delta) {
+      if (!currentProduct) return;
+      const newQty = quantity + delta;
+      if (newQty >= 1 && newQty <= currentProduct.stock) {
+        quantity = newQty;
+        document.getElementById('qty-value').textContent = quantity;
+      }
+    }
+
+    function addProductToCart() {
+      if (currentProduct && currentProduct.stock > 0) {
+        Cart.addItem(currentProduct, quantity);
+      }
+    }
+
+    function shareProduct() {
+      if (!currentProduct) return;
+      if (navigator.share) {
+        navigator.share({
+          title: currentProduct.name,
+          text: `Check out ${currentProduct.name} at Sree Satya Sports!`,
+          url: window.location.href,
+        }).catch(console.error);
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard!');
+      }
+    }
+
+    function renderRelatedProducts() {
+      const container = document.getElementById('related-products');
+      if (!container || !currentProduct) return;
+      const related = PRODUCTS.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 8);
+      if (related.length === 0) { document.getElementById('related-section').style.display = 'none'; return; }
+
+      container.innerHTML = related.map(p => {
+        const d = getDiscountedPrice(p);
+        const s = getStockStatus(p);
+        return `<div class="swiper-slide"><div class="product-card h-full">
+          <a href="./product.html?id=${p.id}" class="product-image-wrap block"><img src="${p.images && p.images[0].includes('shopify.com') ? p.images[0] + '&width=400' : p.images[0]}" alt="${p.name}" loading="lazy">
+          ${p.mrp > p.price ? `<span class="discount-badge">-${Math.round(((p.mrp - p.price) / p.mrp) * 100)}%</span>` : ''}<span class="stock-badge ${s}">${getStockLabel(p)}</span>
+          <div class="product-overlay"><span class="btn btn-white btn-sm">View</span></div></a>
+          <div class="product-info"><p class="product-brand">${p.brand}</p><h3 class="product-name"><a href="./product.html?id=${p.id}">${p.name}</a></h3>
+          <div class="product-price"><span class="price-current">${formatPrice(d)}</span>${p.mrp > p.price ? `<span class="price-original">${formatPrice(p.mrp)}</span>` : ''}</div></div>
+          <div class="product-actions"><button onclick="event.preventDefault();addToCartFromCard('${p.id}')" class="btn ${p.stock===0?'btn-outline opacity-50 cursor-not-allowed':'btn-primary'} btn-sm flex-1" ${p.stock===0?'disabled':''}><i data-lucide="shopping-bag" class="w-4 h-4"></i> ${p.stock===0?'Out of Stock':'Add to Cart'}</button></div></div></div>`;
+      }).join('');
+
+      new Swiper('.related-swiper', { slidesPerView: 1, spaceBetween: 16, pagination: { el: '.related-swiper .swiper-pagination', clickable: true }, breakpoints: { 480: { slidesPerView: 2 }, 768: { slidesPerView: 3 }, 1024: { slidesPerView: 4, spaceBetween: 24 } } });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRecentlyViewed() {
+      const items = RecentlyViewed.get().filter(p => p.id !== currentProduct?.id);
+      if (items.length === 0) return;
+      document.getElementById('recently-viewed-section').style.display = '';
+      document.getElementById('recently-viewed-grid').innerHTML = items.slice(0, 4).map((p, i) => createProductCard(p, i)).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

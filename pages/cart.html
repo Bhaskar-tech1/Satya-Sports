@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Sree Satya Sports</title>
+  <meta name="description" content="Review your cart and proceed to order via WhatsApp at Sree Satya Sports.">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: { DEFAULT: '#E11D2E', light: '#FF4D5E', dark: '#B91626' }, accent: { DEFAULT: '#FACC15', light: '#FDE047', dark: '#EAB308' }, surface: '#F8FAFC', dark: { DEFAULT: '#1F2937', light: '#374151' }, success: '#22C55E' }, fontFamily: { heading: ['Poppins','sans-serif'], body: ['Inter','sans-serif'], number: ['Manrope','sans-serif'] } } } }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="font-body bg-surface text-dark">
+  <div id="navbar-placeholder"></div>
+
+  <section class="page-banner" style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);">
+    <div class="container-custom relative z-10">
+      <h1>Shopping Cart</h1>
+      <p id="cart-header-count">0 items in your cart</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-custom">
+      <!-- Cart Content -->
+      <div id="cart-content" class="grid lg:grid-cols-3 gap-8">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2">
+          <div id="cart-items" class="space-y-4">
+            <!-- Items injected by JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-cart" class="text-center py-20 hidden">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="shopping-bag" class="w-10 h-10 text-gray-400"></i>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-dark mb-2">Your Cart is Empty</h3>
+            <p class="text-gray-500 mb-8 max-w-md mx-auto">Looks like you haven't added any products yet. Browse our collection to find something you love!</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <a href="./products.html" class="btn btn-primary"><i data-lucide="package" class="w-4 h-4"></i> Shop Equipment</a>
+              <a href="./sportswear.html" class="btn btn-outline"><i data-lucide="shirt" class="w-4 h-4"></i> Shop Sportswear</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div id="order-summary" class="hidden">
+          <div class="bg-white rounded-2xl p-6 border border-gray-100 sticky top-24 cart-summary">
+            <h3 class="font-heading font-bold text-lg text-dark mb-6">Order Summary</h3>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-600">Subtotal (<span id="summary-count">0</span> items)</span>
+                <span class="font-number font-semibold text-dark" id="summary-subtotal">₹0</span>
+              </div>
+              <div class="flex justify-between text-sm" id="savings-row" style="display:none;">
+                <span class="text-green-600">Savings</span>
+                <span class="font-number font-semibold text-green-600" id="summary-savings">-₹0</span>
+              </div>
+              <div class="border-t border-gray-100 pt-3 flex justify-between">
+                <span class="font-heading font-bold text-dark">Total</span>
+                <span class="font-number text-xl font-black text-dark" id="summary-total">₹0</span>
+              </div>
+            </div>
+
+            <!-- Proceed to WhatsApp -->
+            <button onclick="openCheckoutModal()" class="btn btn-whatsapp btn-lg w-full mb-3">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Order via WhatsApp
+            </button>
+
+            <p class="text-xs text-gray-400 text-center mt-3">
+              <i data-lucide="info" class="w-3 h-3 inline"></i>
+              Your order will be sent to our WhatsApp for confirmation
+            </p>
+
+            <button onclick="Cart.clear(); renderCart();" class="text-sm text-red-500 hover:text-red-700 font-medium mt-4 w-full text-center transition-colors">
+              Clear Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-content w-full max-w-md p-6">
+      <h3 class="font-heading font-bold text-xl text-dark mb-2">Complete Your Order</h3>
+      <p class="text-sm text-gray-500 mb-6">Enter your details to send the order via WhatsApp</p>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-name">Your Name *</label>
+        <input type="text" id="customer-name" class="form-input" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-phone">Phone Number *</label>
+        <input type="tel" id="customer-phone" class="form-input" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-address">Delivery Address *</label>
+        <textarea id="customer-address" class="form-input min-h-[80px] resize-none" placeholder="Enter your full delivery address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="customer-pin">PIN Code *</label>
+        <input type="text" id="customer-pin" class="form-input" placeholder="Enter your 6-digit PIN code" required maxlength="6" pattern="[0-9]{6}">
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <button onclick="closeCheckoutModal()" class="btn btn-outline flex-1">Cancel</button>
+        <button onclick="proceedToWhatsApp()" class="btn btn-whatsapp flex-1">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/data/products.js"></script>
+  <script src="../js/data/categories.js"></script>
+  <script src="../js/data/brands.js"></script>
+  <script src="../js/data/testimonials.js"></script>
+  <script src="../js/data/gallery.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', renderCart);
+    window.addEventListener('cartUpdated', renderCart);
+
+    function renderCart() {
+      const items = Cart.getItems();
+      const cartItems = document.getElementById('cart-items');
+      const emptyCart = document.getElementById('empty-cart');
+      const orderSummary = document.getElementById('order-summary');
+      const headerCount = document.getElementById('cart-header-count');
+
+      if (items.length === 0) {
+        cartItems.innerHTML = '';
+        emptyCart?.classList.remove('hidden');
+        orderSummary?.classList.add('hidden');
+        headerCount.textContent = '0 items in your cart';
+        return;
+      }
+
+      emptyCart?.classList.add('hidden');
+      orderSummary?.classList.remove('hidden');
+      headerCount.textContent = `${Cart.getCount()} items in your cart`;
+
+      cartItems.innerHTML = items.map(item => {
+        const discounted = getDiscountedPrice(item);
+        const lineTotal = discounted * item.quantity;
+        return `
+          <div class="cart-item bg-white rounded-2xl p-4 md:p-6 border border-gray-100 flex flex-col sm:flex-row gap-4 items-start sm:items-center" data-aos="fade-up">
+            <a href="./product.html?id=${item.id}" class="w-20 h-20 md:w-24 md:h-24 bg-gray-100 rounded-xl overflow-hidden shrink-0">
+              <img src="${item.image && item.image.includes('shopify.com') ? item.image + '&width=150' : item.image}" alt="${item.name}" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs text-primary font-bold uppercase">${item.brand}</p>
+              <h4 class="font-heading font-semibold text-dark text-sm md:text-base line-clamp-1">${item.name}</h4>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="font-number font-bold text-dark">${formatPrice(discounted)}</span>
+                ${item.mrp > item.price ? `<span class="font-number text-xs text-gray-400 line-through">${formatPrice(item.mrp)}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="qty-selector">
+                <button onclick="Cart.updateQuantity('${item.id}', ${item.quantity - 1}); renderCart();">−</button>
+                <span class="qty-value">${item.quantity}</span>
+                <button onclick="Cart.updateQuantity('${item.id}', ${item.quantity + 1}); renderCart();">+</button>
+              </div>
+              <span class="font-number font-bold text-dark text-lg min-w-[80px] text-right">${formatPrice(lineTotal)}</span>
+              <button onclick="Cart.removeItem('${item.id}'); renderCart();" class="text-gray-400 hover:text-red-500 transition-colors p-1" aria-label="Remove item">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Summary
+      document.getElementById('summary-count').textContent = Cart.getCount();
+      document.getElementById('summary-subtotal').textContent = formatPrice(Cart.getSubtotal());
+      document.getElementById('summary-total').textContent = formatPrice(Cart.getTotal());
+
+      const savings = Cart.getSavings();
+      const savingsRow = document.getElementById('savings-row');
+      if (savings > 0) {
+        savingsRow.style.display = '';
+        document.getElementById('summary-savings').textContent = `-${formatPrice(savings)}`;
+      } else {
+        savingsRow.style.display = 'none';
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('active');
+      modal.querySelector('.modal-content').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('customer-name')?.focus();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.querySelector('.modal-content').classList.remove('active');
+      setTimeout(() => {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }, 200);
+    }
+
+    function proceedToWhatsApp() {
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address')?.value.trim();
+      const pin = document.getElementById('customer-pin')?.value.trim();
+
+      if (!name) { showToast('Please enter your name', 'error'); return; }
+      if (!phone) { showToast('Please enter your phone number', 'error'); return; }
+      if (phone.length < 10) { showToast('Please enter a valid phone number', 'error'); return; }
+      if (!address) { showToast('Please enter your delivery address', 'error'); return; }
+      if (!pin || pin.length !== 6 || isNaN(pin)) { showToast('Please enter a valid 6-digit PIN code', 'error'); return; }
+
+      Cart.openWhatsApp(name, phone, address, pin);
+      closeCheckoutModal();
+      showToast('Opening WhatsApp...', 'success');
+    }
+  </script>
+</body>
+</html>
