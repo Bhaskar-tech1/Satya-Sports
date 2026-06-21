@@ -550,6 +550,7 @@ Admin.showConfirmModal = function(title, message, iconName, iconClass, btnColor,
   
   // Remove old event listeners
   const newBtn = actionBtn.cloneNode(true);
+  newBtn.disabled = false; // Reset disabled state from previous uses
   actionBtn.parentNode.replaceChild(newBtn, actionBtn);
   
   newBtn.addEventListener('click', async () => {
