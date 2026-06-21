@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Categories Data
+   Satya Sports — Categories Data
    ============================================ */
 
 const EQUIPMENT_CATEGORIES = [

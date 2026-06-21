@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — App Initialization
+   Satya Sports — App Initialization
    Master initialization for all pages
    ============================================ */
 
@@ -73,7 +73,7 @@ function initApp() {
     }
   });
 
-  console.log('🏏 Sree Satya Sports — Initialized');
+  console.log('🏏 Satya Sports — Initialized');
 }
 
 // Recently viewed products

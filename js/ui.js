@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — UI Utilities
+   Satya Sports — UI Utilities
    Component Loader, Toasts, Modals, Navbar
    ============================================ */
 
@@ -63,8 +63,8 @@ function createNavbar() {
     <div class="container-custom">
       <div class="flex items-center justify-between h-[72px]">
         <!-- Logo -->
-        <a href="${BASE_PATH}/index.html" class="flex items-center gap-3 shrink-0" aria-label="Sree Satya Sports Home">
-          <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Sree Satya Sports" class="h-12 w-auto">
+        <a href="${BASE_PATH}/index.html" class="flex items-center gap-3 shrink-0" aria-label="Satya Sports Home">
+          <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Satya Sports" class="h-12 w-auto">
           <div class="hidden sm:block">
             <span class="font-heading font-bold text-lg text-dark leading-tight block">Satya</span>
             <span class="text-xs text-gray-500 font-medium -mt-1 block">Sports Store</span>
@@ -121,7 +121,7 @@ function createMobileMenu() {
   menu.innerHTML = `
     <div class="flex items-center justify-between p-5 border-b border-gray-100">
       <div class="flex items-center gap-3">
-        <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Sree Satya Sports" class="h-10 w-auto">
+        <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Satya Sports" class="h-10 w-auto">
         <span class="font-heading font-bold text-dark">Satya Sports</span>
       </div>
       <button onclick="toggleMobileMenu()" class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-all" aria-label="Close Menu">
@@ -309,7 +309,7 @@ function createFooter() {
         <!-- About -->
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Sree Satya Sports" class="h-12 w-auto rounded-lg">
+            <img src="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png" alt="Satya Sports" class="h-12 w-auto rounded-lg">
             <div>
               <h4 class="!mb-0">Satya Sports</h4>
               <span class="text-xs text-gray-400">Since 2017</span>
@@ -382,7 +382,7 @@ function createFooter() {
 
       <!-- Bottom -->
       <div class="footer-bottom">
-        <p>&copy; ${new Date().getFullYear()} Sree Satya Sports, Rajam. All rights reserved.</p>
+        <p>&copy; ${new Date().getFullYear()} Satya Sports, Rajam. All rights reserved.</p>
       </div>
     </div>
   `;

@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Gallery Data
+   Satya Sports — Gallery Data
    ============================================ */
 
 const GALLERY_IMAGES = [
@@ -18,7 +18,7 @@ const GALLERY_IMAGES = [
 ];
 
 const STORE_SETTINGS = {
-  name: "Sree Satya Sports",
+  name: "Satya Sports",
   tagline: "Your Trusted Sports Partner Since 2017",
   phone: "9440443330",
   whatsapp: "919440443330",

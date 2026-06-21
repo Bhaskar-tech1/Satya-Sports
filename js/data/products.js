@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Product Data
+   Satya Sports — Product Data
    Now fetching entirely from Supabase!
    ============================================ */
 

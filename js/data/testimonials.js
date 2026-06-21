@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Testimonials Data
+   Satya Sports — Testimonials Data
    ============================================ */
 
 const TESTIMONIALS = [
@@ -26,7 +26,7 @@ const TESTIMONIALS = [
     name: "Venkat Reddy",
     location: "Narasannapeta",
     rating: 5,
-    text: "I've been buying from Sree Satya Sports for 3 years now. All products are 100% original. Their prices are better than online stores, plus you can try before you buy!",
+    text: "I've been buying from Satya Sports for 3 years now. All products are 100% original. Their prices are better than online stores, plus you can try before you buy!",
     avatar: "VR",
     sport: "Badminton"
   },
@@ -71,7 +71,7 @@ const TESTIMONIALS = [
     name: "Mounika Devi",
     location: "Rajam",
     rating: 5,
-    text: "Love the jerseys collection! Got the India cricket jersey and it's perfect. Fast service, friendly staff, and genuine products. Sree Satya Sports is the best!",
+    text: "Love the jerseys collection! Got the India cricket jersey and it's perfect. Fast service, friendly staff, and genuine products. Satya Sports is the best!",
     avatar: "MD",
     sport: "Cricket"
   }

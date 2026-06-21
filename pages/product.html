@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Details | Sree Satya Sports</title>
-  <meta name="description" content="View product details, specifications, and pricing at Sree Satya Sports, Rajam.">
+  <title>Product Details | Satya Sports</title>
+  <meta name="description" content="View product details, specifications, and pricing at Satya Sports, Rajam.">
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,22 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Open Graph / Dynamic SEO placeholders -->
+  <meta property="og:title" id="og-title" content="Product Details | Satya Sports">
+  <meta property="og:description" id="og-desc" content="View product details, specifications, and pricing at Satya Sports, Rajam.">
+  <meta property="og:image" id="og-image" content="https://res.cloudinary.com/dplgrdf2f/image/upload/v1782012342/cbhvw5i5wqpcs99sdxr8.png">
+  <meta property="og:type" content="product">
+  <meta property="og:url" id="og-url" content="https://www.satyasports.in/pages/product.html">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" id="canonical-url" href="https://www.satyasports.in/pages/product.html" />
+
+  <!-- Dynamic Schema Placeholder -->
+  <script type="application/ld+json" id="product-schema"></script>
 </head>
 <body class="font-body bg-surface text-dark overflow-x-hidden">
   <div id="navbar-placeholder"></div>
@@ -164,8 +180,41 @@
           renderProductDetail();
           renderRelatedProducts();
           renderRecentlyViewed();
-          document.title = `${currentProduct.name} | Sree Satya Sports`;
-          
+          document.title = `${currentProduct.name} | Satya Sports`;
+          document.getElementById('og-title').content = `${currentProduct.name} | Satya Sports`;
+          document.getElementById('og-desc').content = currentProduct.description || "View product details at Satya Sports, Rajam.";
+          if(currentProduct.image && currentProduct.image.length > 0) {
+            document.getElementById('og-image').content = currentProduct.image[0];
+          }
+          document.getElementById('og-url').content = window.location.href;
+          document.getElementById('canonical-url').href = window.location.href;
+
+          // Inject Schema
+          const schema = {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": currentProduct.name,
+            "image": currentProduct.image ? currentProduct.image[0] : "",
+            "description": currentProduct.description || "",
+            "brand": {
+              "@type": "Brand",
+              "name": currentProduct.brand || "Satya Sports"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": window.location.href,
+              "priceCurrency": "INR",
+              "price": getDiscountedPrice(currentProduct),
+              "itemCondition": "https://schema.org/NewCondition",
+              "availability": currentProduct.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+              "seller": {
+                "@type": "Organization",
+                "name": "Satya Sports"
+              }
+            }
+          };
+          document.getElementById('product-schema').textContent = JSON.stringify(schema);
+
           // Refresh AOS after dynamic content is injected
           setTimeout(() => { if (window.AOS) AOS.refresh(); }, 100);
         } else {
@@ -263,7 +312,7 @@
       if (navigator.share) {
         navigator.share({
           title: currentProduct.name,
-          text: `Check out ${currentProduct.name} at Sree Satya Sports!`,
+          text: `Check out ${currentProduct.name} at Satya Sports!`,
           url: window.location.href,
         }).catch(console.error);
       } else {

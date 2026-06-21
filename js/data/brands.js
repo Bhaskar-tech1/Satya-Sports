@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Brands Data
+   Satya Sports — Brands Data
    ============================================ */
 
 const BRANDS = [

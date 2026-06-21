@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Auth System
+   Satya Sports — Auth System
    Mock Authentication for Admin
    ============================================ */
 

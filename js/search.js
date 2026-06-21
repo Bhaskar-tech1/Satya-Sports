@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Search System
+   Satya Sports — Search System
    Real-time Search with Debounce
    ============================================ */
 

@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Filter System
+   Satya Sports — Filter System
    Multi-select Filters with URL Sync
    ============================================ */
 

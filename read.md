@@ -1,6 +1,6 @@
-MASTER PROMPT – SREE SATYA SPORTS WEBSITE
+MASTER PROMPT – Satya Sports WEBSITE
 
-You are a senior Full Stack Developer, UI/UX Designer, and Software Architect with 15+ years of experience. Your task is to build a production-ready premium sports store website for Sree Satya Sports, located in Rajam, Andhra Pradesh, India.
+You are a senior Full Stack Developer, UI/UX Designer, and Software Architect with 15+ years of experience. Your task is to build a production-ready premium sports store website for Satya Sports, located in Rajam, Andhra Pradesh, India.
 
 This is NOT a basic HTML project. Build it like a modern, premium business website that represents a trusted sports brand while maintaining excellent performance, responsive design, scalability, SEO, accessibility, and clean code architecture.
 
@@ -8,7 +8,7 @@ PROJECT INFORMATION
 
 Business Name
 
-Sree Satya Sports
+Satya Sports
 
 Business Type
 

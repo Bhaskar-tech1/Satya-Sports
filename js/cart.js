@@ -1,5 +1,5 @@
 /* ============================================
-   SREE SATYA SPORTS — Cart System
+   Satya Sports — Cart System
    LocalStorage-based Cart with WhatsApp Integration
    ============================================ */
 
