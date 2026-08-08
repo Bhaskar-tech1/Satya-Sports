@@ -1,5 +1,7 @@
 # Satya Sports — Premium Sports Equipment & Sportswear
 
+**Live Website:** [satyasports.in](https://www.satyasports.in)
+
 Welcome to the **Satya Sports** repository! This is a modern, responsive, and high-performance e-commerce frontend built for a premium sports store located in Rajam, Andhra Pradesh.
 
 ## 🚀 Overview
